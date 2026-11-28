@@ -99,7 +99,7 @@ Diagnostics2026!
 ```env
 VITE_SUPABASE_URL=https://your-project-ref.supabase.co
 VITE_SUPABASE_ANON_KEY=your-anon-public-key
-VITE_SITE_URL=https://mawuli-diagnostics.vercel.app
+VITE_SITE_URL=https://medekuku-mawuli-kofi.vercel.app
 ```
 
 - Only the **anon** key belongs in the browser. RLS enforces authorisation.

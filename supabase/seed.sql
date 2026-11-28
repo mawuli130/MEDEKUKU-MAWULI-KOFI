@@ -85,7 +85,11 @@ insert into public.skills (name, category, description, skill_level, display_ord
   ('LIN communication', 'Advanced Technical Interests', 'Single-wire LIN networks used for body and accessory modules.', 'interest', 3),
   ('Automotive oscilloscope diagnostics', 'Advanced Technical Interests', 'Capturing and interpreting waveforms for sensors, injectors, ignition and networks.', 'developing', 4),
   ('ECU programming and configuration', 'Advanced Technical Interests', 'Coding, adaptation and configuration procedures carried out under correct conditions.', 'interest', 5)
-on conflict do nothing;
+on conflict (lower(name)) do update
+  set category      = excluded.category,
+      description   = excluded.description,
+      skill_level   = excluded.skill_level,
+      display_order = excluded.display_order;
 
 -- ---------------------------------------------------------------------
 -- Administrator authorisation

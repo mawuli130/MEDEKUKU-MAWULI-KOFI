@@ -144,7 +144,7 @@ Prerender verification (direct file inspection):
 | `/skills` | Automotive Skills — Electrical, ECU & Diagnostic Capability … | Capability across electrical, electronic and mechanical systems |
 | `/contact` | Contact — Medekuku Mawuli Kofi, Automotive Diagnostic Technician (Accra) | Start a conversation |
 
-Canonicals resolve correctly, e.g. `https://mawuli-diagnostics.vercel.app/about`.
+Canonicals resolve correctly, e.g. `https://medekuku-mawuli-kofi.vercel.app/about`.
 
 ---
 

@@ -267,6 +267,11 @@ create table if not exists public.skills (
   constraint skills_order_check check (display_order between 0 and 9999)
 );
 
+-- A skill is identified by its name. Without this, seed.sql's
+-- "on conflict do nothing" had no conflict target to act on, so every re-run
+-- inserted a second copy of the whole catalogue.
+create unique index if not exists skills_name_unique on public.skills (lower(name));
+
 create index if not exists skills_order_idx on public.skills (category, display_order asc);
 
 drop trigger if exists skills_set_updated_at on public.skills;

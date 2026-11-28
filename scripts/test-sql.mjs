@@ -201,6 +201,27 @@ async function main() {
 
   const skillCount = (await db.query('select count(*)::int as n from skills')).rows[0].n
   check('skill catalogue seeded', skillCount === 27, `${skillCount} rows`)
+
+  // Regression: seed.sql previously had "on conflict do nothing" with no unique
+  // constraint on skills, so re-running it tripled the catalogue (27 -> 81).
+  const seedSql = await readFile(path.join(root, 'supabase/seed.sql'), 'utf8')
+  const skillsBlock = seedSql.slice(seedSql.indexOf('insert into public.skills'))
+  check(
+    'seed skills insert declares a conflict target',
+    /on conflict\s*\(\s*lower\(name\)\s*\)/i.test(skillsBlock.slice(0, skillsBlock.indexOf(';'))),
+  )
+  try {
+    await db.exec(seedSql)
+    check('re-running the seed does not duplicate skills', 
+      (await db.query('select count(*)::int as n from skills')).rows[0].n === 27,
+      `${(await db.query('select count(*)::int as n from skills')).rows[0].n} rows after second run`)
+  } catch (error) {
+    check('re-running the seed is idempotent', false, error.message.split('\n')[0])
+  }
+  check(
+    'skills name has a unique index',
+    (await db.query(`select 1 from pg_indexes where schemaname='public' and indexname='skills_name_unique'`)).rows.length === 1,
+  )
   const settingsCount = (await db.query('select count(*)::int as n from site_settings')).rows[0].n
   check('site settings seeded', settingsCount === 13, `${settingsCount} rows`)
   const profile = (await db.query('select full_name, headline, location from profiles')).rows[0]
