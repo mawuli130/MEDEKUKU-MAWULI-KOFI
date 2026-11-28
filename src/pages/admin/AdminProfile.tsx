@@ -139,7 +139,7 @@ export default function AdminProfile() {
               value={values.profile_image}
               onChange={(url) => set('profile_image', url)}
               aspect="aspect-[4/5]"
-              hint="A genuine professional portrait. Until one is uploaded, a monogram placeholder is shown."
+              hint="A genuine professional portrait, shown on the About page, CV and social cards. The homepage hero uses the background-removed brand cut-out, so this does not replace it."
             />
 
             <FormField

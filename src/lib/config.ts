@@ -72,20 +72,28 @@ export const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'i
 export const ACCEPTED_DOCUMENT_TYPES = ['application/pdf']
 
 /**
- * Default portrait used when the administrator has not uploaded one.
+ * The owner's supplied cut-out portrait — background removed, transparent.
  *
- * This is the owner's own supplied cut-out, not a stock or fabricated face, so
- * every surface that needs a portrait (homepage hero, About, CV, social cards)
- * resolves to the same person instead of some showing a monogram and others a
- * photograph.
+ * This exists specifically for the HOMEPAGE HERO, where it is composited over
+ * the workshop photograph. That placement needs a figure with no background, so
+ * the hero always uses this file and never the uploaded photo: a rectangular
+ * upload dropped onto the hero reads as a pasted box, not a portrait.
  *
- * It is a transparent PNG-style cut-out, so consumers must use object-contain
- * within a square-ish box rather than object-cover, which would crop the figure.
+ * It is also a sensible fallback elsewhere while no upload exists.
  */
-export const DEFAULT_PORTRAIT = '/images/brand/portrait-690.webp'
+export const HERO_PORTRAIT = '/images/brand/portrait-690.webp'
 
-/** Resolve the portrait for any surface: uploaded image first, supplied cut-out second. */
+/**
+ * Resolve a portrait for ordinary photographic surfaces (About, CV, cards).
+ *
+ * Prefers the image uploaded in the dashboard, then the supplied cut-out.
+ * Consumers must use object-contain — the cut-out is transparent and roughly
+ * square, so object-cover would crop the figure.
+ *
+ * Do NOT use this for the homepage hero. Use HERO_PORTRAIT there so an upload
+ * can never replace the composited cut-out.
+ */
 export function portraitFor(profileImage?: string | null): string {
   const trimmed = profileImage?.trim()
-  return trimmed ? trimmed : DEFAULT_PORTRAIT
+  return trimmed ? trimmed : HERO_PORTRAIT
 }

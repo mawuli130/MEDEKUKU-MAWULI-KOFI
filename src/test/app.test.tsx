@@ -96,24 +96,42 @@ describe('public pages', () => {
     expect(screen.getAllByRole('link', { name: /download my cv/i }).at(-1)).toHaveAttribute('href', '/cv')
   })
 
-  it('uses the same supplied portrait on the homepage and the About page', async () => {
-    // Regression: the homepage resolved the fallback portrait but About rendered
-    // a monogram placeholder, so the same person appeared two different ways.
+  it('keeps the background-removed cut-out on the hero and the uploaded photo on About', async () => {
+    // Deliberate split: the hero composites a transparent cut-out over the
+    // workshop photograph, so an uploaded rectangular photo must NOT appear
+    // there. About is the page where a normal photograph belongs.
     const home = renderAt('/')
     await screen.findByRole('heading', { level: 1, name: /Medekuku Mawuli Kofi/i })
-    const homePortrait = screen.getByAltText(/Medekuku Mawuli Kofi — Automotive Electronics/i)
-    const homeSrc = homePortrait.getAttribute('src')
-    expect(homeSrc).toBeTruthy()
+    const heroPortrait = screen.getByAltText(/Medekuku Mawuli Kofi — Automotive Electronics/i)
+    expect(heroPortrait.getAttribute('src')).toBe('/images/brand/portrait-690.webp')
     home.unmount()
 
     const about = renderAt('/about')
     await screen.findByRole('heading', { level: 1 })
     const aboutPortrait = about.container.querySelector('img[src*="portrait"]')
     expect(aboutPortrait).not.toBeNull()
-    expect(aboutPortrait?.getAttribute('src')).toBe(homeSrc)
 
-    // No "not uploaded" placeholder anywhere now that a fallback exists.
+    // No placeholder while a portrait exists on About.
     expect(screen.queryByText(/Portrait not uploaded/i)).toBeNull()
+  })
+
+  it('never lets an uploaded profile image replace the hero cut-out', async () => {
+    // Simulate an uploaded portrait, which is what previously leaked into the hero.
+    const uploaded = 'https://example.supabase.co/storage/v1/object/public/profile/portrait/photo.webp'
+    const { localRepository } = await import('@/services/localAdapter')
+    await localRepository.profile.update({ profile_image: uploaded })
+
+    const home = renderAt('/')
+    await screen.findByRole('heading', { level: 1, name: /Medekuku Mawuli Kofi/i })
+    const heroPortrait = screen.getByAltText(/Medekuku Mawuli Kofi — Automotive Electronics/i)
+    expect(heroPortrait.getAttribute('src')).toBe('/images/brand/portrait-690.webp')
+    expect(heroPortrait.getAttribute('src')).not.toBe(uploaded)
+    home.unmount()
+
+    const about = renderAt('/about')
+    await screen.findByRole('heading', { level: 1 })
+    const aboutPortrait = about.container.querySelector('img[src*="portrait"]')
+    expect(aboutPortrait?.getAttribute('src')).toBe(uploaded)
   })
 
   it('renders the supplied brand emblem in the header and the full banner in the footer', async () => {
