@@ -70,3 +70,22 @@ export const STORAGE_BUCKETS = {
 export const MAX_UPLOAD_BYTES = 8 * 1024 * 1024
 export const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif']
 export const ACCEPTED_DOCUMENT_TYPES = ['application/pdf']
+
+/**
+ * Default portrait used when the administrator has not uploaded one.
+ *
+ * This is the owner's own supplied cut-out, not a stock or fabricated face, so
+ * every surface that needs a portrait (homepage hero, About, CV, social cards)
+ * resolves to the same person instead of some showing a monogram and others a
+ * photograph.
+ *
+ * It is a transparent PNG-style cut-out, so consumers must use object-contain
+ * within a square-ish box rather than object-cover, which would crop the figure.
+ */
+export const DEFAULT_PORTRAIT = '/images/brand/portrait-690.webp'
+
+/** Resolve the portrait for any surface: uploaded image first, supplied cut-out second. */
+export function portraitFor(profileImage?: string | null): string {
+  const trimmed = profileImage?.trim()
+  return trimmed ? trimmed : DEFAULT_PORTRAIT
+}

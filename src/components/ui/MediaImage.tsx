@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { ImageOff, ScanLine } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { portraitFor } from '@/lib/config'
 import { WaveformBackdrop } from '@/components/brand/AutomotiveBackdrop'
 
 /**
@@ -113,7 +114,10 @@ export function PortraitImage({
   priority?: boolean
 }) {
   const [failed, setFailed] = useState(false)
-  const showImage = Boolean(src) && !failed
+  // The supplied cut-out is the fallback, so About/CV show the same person as
+  // the hero rather than a monogram.
+  const resolved = portraitFor(src)
+  const showImage = Boolean(resolved) && !failed
   const monogram = name
     .split(/\s+/)
     .filter(Boolean)
@@ -125,12 +129,15 @@ export function PortraitImage({
     <div className={cn('relative overflow-hidden rounded-lg border border-line bg-ink-850', className)}>
       {showImage ? (
         <img
-          src={src ?? undefined}
+          src={resolved}
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
+          fetchPriority={priority ? 'high' : 'auto'}
           onError={() => setFailed(true)}
-          className="h-full w-full object-cover"
+          // object-contain keeps a portrait cut-out whole; object-cover would
+          // crop the head or shoulders inside a tall frame.
+          className="h-full w-full object-contain"
         />
       ) : (
         <div className="relative flex h-full min-h-[16rem] w-full flex-col items-center justify-center gap-3">

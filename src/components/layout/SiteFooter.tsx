@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Download, Mail, MapPin, ShieldCheck } from 'lucide-react'
-import { LogoMark } from '@/components/brand/Logo'
+import { BrandBanner, BrandEmblem } from '@/components/brand/Logo'
 import { SocialLinks } from '@/components/layout/SocialLinks'
 import { PRIMARY_NAV } from '@/components/layout/navItems'
 import { useSiteData } from '@/hooks/useSiteData'
@@ -20,17 +20,19 @@ export function SiteFooter() {
       <div className="container-page py-12 md:py-14">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr] md:gap-8">
           <div>
-            <div className="flex items-center gap-3">
-              <LogoMark className="h-11 w-11" />
-              <div>
-                <p className="font-display text-base font-semibold uppercase tracking-[0.14em] text-white">
-                  Mawuli
-                </p>
-                <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-silver-500">
-                  Engineering &amp; Diagnostics
-                </p>
-              </div>
-            </div>
+            {/* The full supplied wordmark reads properly at this width, so the
+                footer is the one place the complete banner is used. */}
+            <Link
+              to="/"
+              className="inline-block rounded focus-visible:outline-offset-4"
+              aria-label="Mawuli Engineering & Diagnostic Services — home"
+            >
+              <BrandBanner className="h-auto w-[15rem] sm:w-[17rem]" />
+            </Link>
+            <span className="mt-4 flex items-center gap-2 text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-silver-500">
+              <BrandEmblem size={18} />
+              Diagnose · Repair · Innovate
+            </span>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-silver-400">
               {settings.site_tagline || 'Automotive electronics, vehicle diagnostics and practical workshop repairs.'}
             </p>

@@ -64,15 +64,47 @@ export function LogoMark({ className, animated = false }: { className?: string; 
 }
 
 /**
+ * The supplied brand emblem (gear + vehicle + ECU chip), extracted from the
+ * 3:1 banner as a square mark so it stays legible at navigation height.
+ *
+ * LOGO SWAP POINT — replacing the artwork means overwriting
+ * /images/brand/logo-mark-256.webp and logo-mark-128.webp with a square mark of
+ * the same intent. The header/sidebar size this box with a fixed square, so a
+ * different source aspect ratio cannot disturb the layout.
+ *
+ * The supplied banner itself carries "ECU PROPHET" and a tagline that are
+ * illegible below ~140px wide, so the full banner is used only in the footer.
+ */
+export function BrandEmblem({
+  className,
+  size = 40,
+  priority = false,
+}: {
+  className?: string
+  size?: number
+  priority?: boolean
+}) {
+  return (
+    <img
+      src="/images/brand/logo-mark-256.webp"
+      alt=""
+      width={size}
+      height={size}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
+      data-brand-emblem=""
+      className={cn('shrink-0 select-none object-contain', className)}
+      style={{ width: size, height: size }}
+    />
+  )
+}
+
+/**
  * Brand lockup used in the header and footer.
  *
- * LOGO SWAP POINT — when the final brand artwork arrives, the only change
- * needed is a new component (or an <img> of the supplied file) returned from
- * here. The header sizes the lockup with a fixed height class, so a different
- * aspect ratio will not disturb the navigation layout.
- *
- * A high-resolution version of the supplied banner is already optimised at
- * /images/brand/logo-banner.webp if a full wordmark is preferred.
+ * Uses the supplied emblem plus a live text wordmark: the two-line type stays
+ * crisp at every size and is real text for search engines, while the emblem
+ * carries the visual identity.
  */
 export function LogoLockup({
   compact = false,
@@ -81,9 +113,10 @@ export function LogoLockup({
   compact?: boolean
   className?: string
 }) {
+  const markSize = compact ? 36 : 40
   return (
     <span className={cn('flex items-center gap-2.5', className)}>
-      <LogoMark className={compact ? 'h-9 w-9' : 'h-10 w-10'} />
+      <BrandEmblem size={markSize} priority />
       <span className="flex flex-col leading-none">
         <span className="font-display text-[1.0625rem] font-semibold uppercase tracking-[0.13em] text-white sm:text-lg">
           Mawuli
@@ -93,6 +126,24 @@ export function LogoLockup({
         </span>
       </span>
     </span>
+  )
+}
+
+/**
+ * Full supplied wordmark banner, for placements wide enough to read it.
+ * Not for the header: the tagline disappears below ~140px wide.
+ */
+export function BrandBanner({ className }: { className?: string }) {
+  return (
+    <img
+      src="/images/brand/logo-banner.webp"
+      alt="Mawuli Engineering & Diagnostic Services — Diagnose, Repair, Innovate"
+      width={900}
+      height={296}
+      loading="lazy"
+      decoding="async"
+      className={cn('h-auto w-full max-w-[16rem] select-none object-contain', className)}
+    />
   )
 }
 

@@ -12,6 +12,7 @@ import {
 import { HeroBackdrop } from '@/components/hero/HeroBackdrop'
 import type { Profile } from '@/types'
 import { cn } from '@/lib/utils'
+import { portraitFor } from '@/lib/config'
 
 /**
  * Homepage hero.
@@ -29,7 +30,7 @@ import { cn } from '@/lib/utils'
  */
 export function HomeHero({ profile }: { profile: Profile }) {
   const hasCv = Boolean(profile.cv_url)
-  const portraitSrc = profile.profile_image || '/images/brand/portrait-690.webp'
+  const portraitSrc = portraitFor(profile.profile_image)
   const name = profile.full_name || 'Medekuku Mawuli Kofi'
   const headline = profile.headline || 'Automotive Electronics & Diagnostic Technician'
   const intro =

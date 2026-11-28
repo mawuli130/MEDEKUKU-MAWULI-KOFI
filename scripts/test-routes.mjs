@@ -115,6 +115,11 @@ async function main() {
       '/images/hero/workshop-1920.webp',
       '/images/hero/workshop-1024.jpg',
       '/images/brand/portrait-690.webp',
+      '/images/brand/logo-mark-256.webp',
+      '/images/brand/logo-banner.webp',
+      '/icons/favicon-256.png',
+      '/icons/icon-192.png',
+      '/icons/apple-touch-icon.png',
     ]
     for (const variant of variants) {
       const { status, headers, bytes } = await fetchHead(`${base}${variant}`)
