@@ -34,7 +34,7 @@ export const FORCE_DEMO_MODE = (import.meta.env.VITE_DEMO_MODE ?? '').toLowerCas
 export const DATA_SOURCE: 'supabase' | 'local' =
   IS_SUPABASE_CONFIGURED && !FORCE_DEMO_MODE ? 'supabase' : 'local'
 
-export const SITE_URL = (import.meta.env.VITE_SITE_URL ?? 'https://mawuli-diagnostics.vercel.app').replace(
+export const SITE_URL = (import.meta.env.VITE_SITE_URL ?? 'https://medekuku-mawuli-kofi.vercel.app').replace(
   /\/+$/,
   '',
 )

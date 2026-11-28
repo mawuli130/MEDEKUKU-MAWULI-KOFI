@@ -64,7 +64,7 @@ async function main() {
       check(
         'canonical matches route',
         expectation.path === '/'
-          ? canonical === 'https://mawuli-diagnostics.vercel.app' || canonical.endsWith('/')
+          ? canonical === 'https://medekuku-mawuli-kofi.vercel.app' || canonical.endsWith('/')
           : canonical.endsWith(expectation.path),
         canonical ?? expectedCanonical,
       )

@@ -11,7 +11,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const SITE_URL = (process.env.VITE_SITE_URL || 'https://mawuli-diagnostics.vercel.app').replace(/\/+$/, '')
+const SITE_URL = (process.env.VITE_SITE_URL || 'https://medekuku-mawuli-kofi.vercel.app').replace(/\/+$/, '')
 
 const STATIC_ROUTES = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
@@ -24,6 +24,20 @@ const STATIC_ROUTES = [
   { path: '/certificates', priority: '0.7', changefreq: 'monthly' },
   { path: '/cv', priority: '0.8', changefreq: 'monthly' },
   { path: '/contact', priority: '0.7', changefreq: 'yearly' },
+]
+
+/**
+ * Detail routes that are known to exist even when no database is reachable at
+ * build time. Vercel does not expose the Supabase variables to the build for
+ * this project, so without this list the published certificate (and anything
+ * else with its own URL) would never appear in the sitemap and would rely on
+ * internal links alone to be discovered.
+ *
+ * Keep this list to pages that are genuinely published. Entries are de-duplicated
+ * against whatever the live query returns.
+ */
+const KNOWN_DETAIL_ROUTES = [
+  { path: '/certificates/stemnnovation-2023', priority: '0.6', changefreq: 'yearly' },
 ]
 
 function escapeXml(value) {
@@ -93,7 +107,10 @@ async function fetchDynamicRoutes() {
 async function main() {
   const today = new Date().toISOString().slice(0, 10)
   const dynamic = await fetchDynamicRoutes()
-  const all = [...STATIC_ROUTES, ...dynamic]
+  const known = KNOWN_DETAIL_ROUTES.filter(
+    (route) => !dynamic.some((entry) => entry.path === route.path),
+  )
+  const all = [...STATIC_ROUTES, ...dynamic, ...known]
 
   const body = all
     .map((route) => {

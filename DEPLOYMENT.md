@@ -45,6 +45,28 @@ confirm "Success":
 
 The scripts are idempotent (`IF NOT EXISTS`, `ON CONFLICT`) and safe to re-run.
 
+### Repairing duplicate skills
+
+If `seed.sql` was run more than once before the `skills_name_unique` index existed,
+every run appended another full copy of the catalogue (27 → 54 → 81 rows), and the
+homepage renders each duplicate. Run this once:
+
+```
+supabase/repair_duplicate_skills.sql
+```
+
+It keeps the earliest row per skill name, deletes the rest and creates the missing
+unique index. Safe to run repeatedly.
+
+Verify:
+
+```sql
+select count(*) as total_rows, count(distinct lower(name)) as distinct_names
+from public.skills;
+```
+
+Both numbers must match (27 on a fresh seed).
+
 With the Supabase CLI you can instead use:
 
 ```bash

@@ -18,7 +18,16 @@
     />
     <meta name="author" content="Medekuku Mawuli Kofi" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <link rel="canonical" href="https://mawuli-diagnostics.vercel.app/" />
+    <!--
+      Shell defaults. scripts/prerender.mjs rewrites the title, description,
+      canonical, og:* and twitter:* tags for every prerendered public route, so
+      this canonical only survives on routes that are NOT prerendered: the admin
+      area and the dynamic detail pages. Those are SPA rewrites, and the React
+      <Seo> component replaces these values on hydration. A stale homepage
+      canonical is therefore limited to the brief window before hydration, which
+      is why detail pages are also marked noindex while their data loads.
+    -->
+    <link rel="canonical" href="https://medekuku-mawuli-kofi.vercel.app/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mawuli Engineering &amp; Diagnostic Services" />
@@ -28,7 +37,7 @@
       property="og:description"
       content="Automotive electronics, vehicle diagnostics, ECU systems and practical workshop repairs in Accra, Ghana. Projects, diagnostic case studies and technical videos."
     />
-    <meta property="og:url" content="https://mawuli-diagnostics.vercel.app/" />
+    <meta property="og:url" content="https://medekuku-mawuli-kofi.vercel.app/" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Medekuku Mawuli Kofi — Automotive Electronics &amp; Diagnostic Technician" />
@@ -41,14 +50,30 @@
       {
         "@context": "https://schema.org",
         "@type": "Person",
+        "@id": "https://medekuku-mawuli-kofi.vercel.app/#person",
         "name": "Medekuku Mawuli Kofi",
+        "alternateName": "Mawuli",
         "jobTitle": "Automotive Electronics & Diagnostic Technician",
+        "description": "Automotive Electronics & Diagnostic Technician based in Accra, Ghana, working on vehicle electrical systems, electronic control units, engine management and systematic fault diagnosis.",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Accra",
           "addressCountry": "Ghana"
         },
-        "url": "https://mawuli-diagnostics.vercel.app/"
+        "url": "https://medekuku-mawuli-kofi.vercel.app/",
+        "image": "https://medekuku-mawuli-kofi.vercel.app/icons/apple-touch-icon.svg",
+        "knowsAbout": [
+          "Automotive electrical systems",
+          "Vehicle diagnostics",
+          "OBD-II diagnostics",
+          "ECU and engine management systems",
+          "Automotive fault diagnosis",
+          "Automotive wiring and circuits"
+        ],
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Mawuli Engineering & Diagnostic Services"
+        }
       }
     </script>
   </head>

@@ -16,4 +16,4 @@ Disallow: /api/
 Disallow: /*?utm_
 Disallow: /*?replytocom=
 
-Sitemap: https://mawuli-diagnostics.vercel.app/sitemap.xml
+Sitemap: https://medekuku-mawuli-kofi.vercel.app/sitemap.xml

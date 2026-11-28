@@ -83,9 +83,15 @@ const ROUTES = [
     description:
       'Contact Medekuku Mawuli Kofi for automotive diagnostic work, workshop roles, technical collaboration or training opportunities in Accra, Ghana.',
   },
+  // NOTE: dynamic detail routes (projects/:slug, certificates/:slug, ...) are
+  // deliberately NOT prerendered here. Their content is fetched from Supabase at
+  // runtime, so at build time the router matches nothing and the emitted HTML
+  // would contain the not-found view together with the shell's homepage
+  // canonical — a soft 404. They are instead listed in sitemap.xml, served via
+  // the SPA rewrites and given correct metadata by <Seo> on hydration.
 ]
 
-const SITE_URL = (process.env.VITE_SITE_URL || 'https://mawuli-diagnostics.vercel.app').replace(/\/+$/, '')
+const SITE_URL = (process.env.VITE_SITE_URL || 'https://medekuku-mawuli-kofi.vercel.app').replace(/\/+$/, '')
 
 function escapeHtml(value) {
   return value
