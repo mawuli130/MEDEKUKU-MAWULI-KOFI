@@ -41,6 +41,20 @@ function check(label, condition, detail = '') {
   }
 }
 
+async function fetchHead(url) {
+  try {
+    const response = await fetch(url, { method: 'GET' })
+    const buffer = await response.arrayBuffer()
+    return {
+      status: response.status,
+      headers: Object.fromEntries(response.headers.entries()),
+      bytes: buffer.byteLength,
+    }
+  } catch (error) {
+    return { status: 0, headers: {}, bytes: 0, error: error.message }
+  }
+}
+
 async function fetchText(url) {
   const response = await fetch(url, { redirect: 'follow' })
   return { status: response.status, body: await response.text(), headers: response.headers }
@@ -90,6 +104,33 @@ async function main() {
   }
 
   // Static files
+  console.log('hero assets')
+  {
+    // The hero photograph must be served as a responsive set, not one huge file,
+    // and the cut-out portrait must keep its transparency.
+    const variants = [
+      '/images/hero/workshop-768.webp',
+      '/images/hero/workshop-1024.webp',
+      '/images/hero/workshop-1440.webp',
+      '/images/hero/workshop-1920.webp',
+      '/images/hero/workshop-1024.jpg',
+      '/images/brand/portrait-690.webp',
+    ]
+    for (const variant of variants) {
+      const { status, headers, bytes } = await fetchHead(`${base}${variant}`)
+      check(`${variant} served`, status === 200, `status ${status}`)
+      if (status === 200) {
+        check(`${variant} under 250 KB`, bytes < 250_000, `${Math.round(bytes / 1024)} KB`)
+      }
+    }
+    const { headers } = await fetchHead(`${base}/images/brand/portrait-690.webp`)
+    check('portrait served as webp', headers['content-type']?.includes('image/webp') ?? false, headers['content-type'])
+
+    const home = await fetchText(`${base}/`)
+    check('hero ships a responsive picture set', /<picture>/.test(home.body) || /srcset=/.test(home.body))
+    check('hero image is decorative (empty alt)', /alt=""/.test(home.body))
+  }
+
   console.log('/robots.txt')
   try {
     const { status, body } = await fetchText(`${base}/robots.txt`)

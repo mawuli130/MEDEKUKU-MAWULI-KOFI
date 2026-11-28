@@ -13,6 +13,10 @@ export function SiteHeader() {
   const location = useLocation()
   const { profile, socialLinks } = useSiteData()
 
+  // On the homepage the hero carries a photographic backdrop, so the bar starts
+  // fully transparent and only gains a surface once the page scrolls.
+  const transparent = location.pathname === '/' && !scrolled && !open
+
   useEffect(() => {
     setOpen(false)
   }, [location.pathname])
@@ -48,10 +52,10 @@ export function SiteHeader() {
       </a>
       <header
         className={cn(
-          'sticky top-0 z-50 w-full border-b transition-colors duration-300',
-          scrolled || open
-            ? 'border-line bg-ink-950/95 backdrop-blur-md'
-            : 'border-line/50 bg-ink-950/80 backdrop-blur-sm',
+          'sticky top-0 z-50 w-full border-b transition-all duration-300',
+          transparent
+            ? 'border-transparent bg-transparent'
+            : 'border-line bg-ink-950/92 shadow-[0_10px_40px_-24px_rgba(0,0,0,0.95)] backdrop-blur-lg',
         )}
       >
         <div className="container-page flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
@@ -67,7 +71,10 @@ export function SiteHeader() {
                     className={({ isActive }) =>
                       cn(
                         'relative block rounded px-2.5 py-2 text-[0.8125rem] font-medium transition-colors',
-                        isActive ? 'text-white' : 'text-silver-400 hover:text-white',
+                        isActive
+                          ? 'text-white'
+                          : 'text-silver-300 hover:text-white lg:text-silver-400 lg:hover:text-white',
+                        transparent && !isActive && 'lg:text-silver-200',
                       )
                     }
                   >
@@ -92,7 +99,8 @@ export function SiteHeader() {
                   className={({ isActive }) =>
                     cn(
                       'block rounded px-2.5 py-2 text-[0.8125rem] font-medium transition-colors',
-                      isActive ? 'text-white' : 'text-silver-400 hover:text-white',
+                      isActive ? 'text-white' : 'text-silver-300 hover:text-white',
+                      transparent && !isActive && 'lg:text-silver-200',
                     )
                   }
                 >
@@ -105,7 +113,8 @@ export function SiteHeader() {
                   className={({ isActive }) =>
                     cn(
                       'block rounded px-2.5 py-2 text-[0.8125rem] font-medium transition-colors',
-                      isActive ? 'text-white' : 'text-silver-400 hover:text-white',
+                      isActive ? 'text-white' : 'text-silver-300 hover:text-white',
+                      transparent && !isActive && 'lg:text-silver-200',
                     )
                   }
                 >

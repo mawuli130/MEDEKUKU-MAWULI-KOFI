@@ -90,23 +90,71 @@ export default function Home() {
 
       <HomeHero profile={profile} />
 
-      {/* Capability strip */}
-      <section className="border-b border-line bg-ink-925/60" aria-label="Core capabilities">
-        <div className="container-page grid grid-cols-2 gap-px overflow-hidden py-0 sm:grid-cols-4">
-          {[
-            { icon: CircuitBoard, label: 'Electrical diagnostics', detail: 'Circuits, sensors, actuators' },
-            { icon: Gauge, label: 'ECU & engine management', detail: 'DTC, live data, freeze frame' },
-            { icon: Stethoscope, label: 'Systematic fault finding', detail: 'Test plan before parts' },
-            { icon: Wrench, label: 'Workshop repairs', detail: 'Mechanical & electrical' },
-          ].map((item) => (
-            <div key={item.label} className="flex items-start gap-3 border-line/60 px-1 py-6 sm:border-l sm:px-5 sm:first:border-l-0">
-              <item.icon className="mt-0.5 h-4 w-4 shrink-0 text-signal-400" aria-hidden="true" />
-              <div>
-                <p className="text-[0.8125rem] font-semibold text-silver-100">{item.label}</p>
-                <p className="mt-0.5 text-[0.6875rem] leading-snug text-silver-500">{item.detail}</p>
-              </div>
-            </div>
-          ))}
+      {/* Professional expertise strip */}
+      <section
+        className="relative border-b border-line bg-ink-950"
+        aria-labelledby="expertise-heading"
+      >
+        <div
+          className="pointer-events-none absolute inset-0 opacity-60"
+          style={{
+            background:
+              'radial-gradient(90% 140% at 50% 0%, rgb(42 109 245 / 0.08), transparent 62%)',
+          }}
+          aria-hidden="true"
+        />
+        <div className="container-page relative py-8 sm:py-10">
+          <h2
+            id="expertise-heading"
+            className="mb-6 flex items-center gap-3 font-mono text-[0.625rem] uppercase tracking-[0.2em] text-silver-500"
+          >
+            <span className="rule-signal h-px w-8 shrink-0" aria-hidden="true" />
+            Core capabilities
+          </h2>
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+            {[
+              {
+                icon: CircuitBoard,
+                label: 'Electrical diagnostics',
+                detail: 'Circuits, sensors and actuators traced from supply to load.',
+              },
+              {
+                icon: Gauge,
+                label: 'ECU & engine management',
+                detail: 'DTC interpretation, live data and freeze-frame analysis.',
+              },
+              {
+                icon: Stethoscope,
+                label: 'Systematic fault finding',
+                detail: 'A test plan before parts — evidence over guesswork.',
+              },
+              {
+                icon: Wrench,
+                label: 'Workshop repairs',
+                detail: 'Mechanical and electrical repairs carried out in the workshop.',
+              },
+            ].map((item, index) => (
+              <li
+                key={item.label}
+                className="group relative overflow-hidden rounded-lg border border-line/70 bg-ink-900/60 p-4 transition-colors duration-300 hover:border-signal-400/40"
+                style={{ animation: 'var(--animate-rise)', animationDelay: `${index * 70}ms` }}
+              >
+                <span
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  style={{
+                    background:
+                      'linear-gradient(90deg, transparent, rgb(47 220 242 / 0.8), transparent)',
+                  }}
+                  aria-hidden="true"
+                />
+                <span className="mb-3 grid h-9 w-9 place-items-center rounded-md border border-signal-400/25 bg-signal-400/[0.08] text-signal-300 transition-colors duration-300 group-hover:border-signal-400/50 group-hover:text-signal-200">
+                  <item.icon className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <p className="text-[0.875rem] font-semibold text-silver-100">{item.label}</p>
+                <p className="mt-1 text-[0.75rem] leading-relaxed text-silver-500">{item.detail}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

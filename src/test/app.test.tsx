@@ -45,6 +45,57 @@ describe('public pages', () => {
     expect(screen.getAllByRole('link', { name: /download my cv/i }).length).toBeGreaterThan(0)
   })
 
+  it('renders the redesigned hero with a photographic backdrop and portrait', async () => {
+    const { container } = renderAt('/')
+    await screen.findByRole('heading', { level: 1, name: /Medekuku Mawuli Kofi/i })
+
+    // The workshop photograph is decorative and responsive.
+    const picture = container.querySelector('picture')
+    expect(picture).not.toBeNull()
+    expect(picture?.querySelector('img')).toHaveAttribute('alt', '')
+
+    // The scrim that keeps the copy legible over the photograph.
+    expect(container.querySelector('.hero-scrim')).not.toBeNull()
+
+    // The portrait is an <img>, never a stretched background.
+    const portrait = screen.getByAltText(/Medekuku Mawuli Kofi — Automotive Electronics/i)
+    expect(portrait.tagName).toBe('IMG')
+    // Intrinsic ratio preserved: both dimensions declared so the browser can
+    // reserve space (no layout shift) and cannot stretch it.
+    expect(portrait).toHaveAttribute('width')
+    expect(portrait).toHaveAttribute('height')
+
+    // The expertise strip has a real heading and four capabilities.
+    expect(screen.getByRole('heading', { name: /core capabilities/i })).toBeInTheDocument()
+    for (const capability of [
+      /electrical diagnostics/i,
+      /ECU & engine management/i,
+      /systematic fault finding/i,
+      /workshop repairs/i,
+    ]) {
+      expect(screen.getAllByText(capability).length).toBeGreaterThan(0)
+    }
+  })
+
+  it('keeps every hero action as a real, working link', async () => {
+    renderAt('/')
+    await screen.findByRole('heading', { level: 1, name: /Medekuku Mawuli Kofi/i })
+
+    const expected: Array<[RegExp, string]> = [
+      [/explore automotive projects/i, '/projects'],
+      [/view diagnostic case studies/i, '/diagnostics'],
+      [/watch my youtube videos/i, '/videos'],
+      [/contact me$/i, '/contact'],
+    ]
+    for (const [name, href] of expected) {
+      const link = screen.getAllByRole('link', { name }).at(-1)
+      expect(link).toHaveAttribute('href', href)
+    }
+    // No CV uploaded in the empty database, so it routes to the CV page rather
+    // than being a dead link.
+    expect(screen.getAllByRole('link', { name: /download my cv/i }).at(-1)).toHaveAttribute('href', '/cv')
+  })
+
   it('shows professional empty states when the database has no content', async () => {
     renderAt('/')
     expect(await screen.findByText('Add Your First Automotive Project')).toBeInTheDocument()
