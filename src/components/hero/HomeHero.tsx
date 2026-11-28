@@ -12,7 +12,7 @@ import {
 import { HeroBackdrop } from '@/components/hero/HeroBackdrop'
 import type { Profile } from '@/types'
 import { cn } from '@/lib/utils'
-import { portraitFor } from '@/lib/config'
+import { HERO_PORTRAIT } from '@/lib/config'
 
 /**
  * Homepage hero.
@@ -30,7 +30,10 @@ import { portraitFor } from '@/lib/config'
  */
 export function HomeHero({ profile }: { profile: Profile }) {
   const hasCv = Boolean(profile.cv_url)
-  const portraitSrc = portraitFor(profile.profile_image)
+  // Always the background-removed cut-out: the hero composites it over the
+  // workshop photograph, and an uploaded rectangular photo would read as a
+  // pasted box here. The uploaded photo is shown on the About page instead.
+  const portraitSrc = HERO_PORTRAIT
   const name = profile.full_name || 'Medekuku Mawuli Kofi'
   const headline = profile.headline || 'Automotive Electronics & Diagnostic Technician'
   const intro =

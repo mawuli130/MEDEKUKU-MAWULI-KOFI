@@ -80,9 +80,11 @@ export default function About() {
       <Section>
         <div className="container-page grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
           <div className="lg:sticky lg:top-24 lg:self-start">
-            {/* The supplied portrait is a cut-out of roughly square proportion,
-                so the frame is square and the image is contained — a tall 4:5
-                frame would letterbox it with dead space. */}
+            {/* About shows the photograph uploaded in the dashboard. The
+                homepage hero deliberately keeps the background-removed cut-out,
+                so this is the page where a normal portrait belongs.
+                The frame is square and the image contained because the fallback
+                is a transparent, roughly square cut-out. */}
             <div className="relative">
               <div
                 className="pointer-events-none absolute inset-x-4 top-6 bottom-4 rounded-full opacity-60"
@@ -101,6 +103,9 @@ export default function About() {
                 priority
               />
             </div>
+            <p className="mt-3 text-center font-mono text-[0.625rem] uppercase tracking-[0.13em] text-silver-500">
+              {profile.profile_image ? 'Portrait photograph' : 'Brand portrait — upload a photograph in the dashboard'}
+            </p>
             <dl className="mt-5 space-y-2.5">
               <div className="flex items-center gap-2.5 text-sm text-silver-300">
                 <MapPin className="h-4 w-4 shrink-0 text-signal-500" aria-hidden="true" />
