@@ -63,6 +63,17 @@ export function LogoMark({ className, animated = false }: { className?: string; 
   )
 }
 
+/**
+ * Brand lockup used in the header and footer.
+ *
+ * LOGO SWAP POINT — when the final brand artwork arrives, the only change
+ * needed is a new component (or an <img> of the supplied file) returned from
+ * here. The header sizes the lockup with a fixed height class, so a different
+ * aspect ratio will not disturb the navigation layout.
+ *
+ * A high-resolution version of the supplied banner is already optimised at
+ * /images/brand/logo-banner.webp if a full wordmark is preferred.
+ */
 export function LogoLockup({
   compact = false,
   className,
