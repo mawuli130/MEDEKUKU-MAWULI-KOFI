@@ -96,6 +96,44 @@ describe('public pages', () => {
     expect(screen.getAllByRole('link', { name: /download my cv/i }).at(-1)).toHaveAttribute('href', '/cv')
   })
 
+  it('uses the same supplied portrait on the homepage and the About page', async () => {
+    // Regression: the homepage resolved the fallback portrait but About rendered
+    // a monogram placeholder, so the same person appeared two different ways.
+    const home = renderAt('/')
+    await screen.findByRole('heading', { level: 1, name: /Medekuku Mawuli Kofi/i })
+    const homePortrait = screen.getByAltText(/Medekuku Mawuli Kofi — Automotive Electronics/i)
+    const homeSrc = homePortrait.getAttribute('src')
+    expect(homeSrc).toBeTruthy()
+    home.unmount()
+
+    const about = renderAt('/about')
+    await screen.findByRole('heading', { level: 1 })
+    const aboutPortrait = about.container.querySelector('img[src*="portrait"]')
+    expect(aboutPortrait).not.toBeNull()
+    expect(aboutPortrait?.getAttribute('src')).toBe(homeSrc)
+
+    // No "not uploaded" placeholder anywhere now that a fallback exists.
+    expect(screen.queryByText(/Portrait not uploaded/i)).toBeNull()
+  })
+
+  it('renders the supplied brand emblem in the header and the full banner in the footer', async () => {
+    const { container } = renderAt('/')
+    await screen.findByRole('heading', { level: 1, name: /Medekuku Mawuli Kofi/i })
+
+    // Header: square emblem mark, decorative (the link carries the label).
+    const emblems = container.querySelectorAll('img[src="/images/brand/logo-mark-256.webp"]')
+    expect(emblems.length).toBeGreaterThan(0)
+    expect(emblems[0]).toHaveAttribute('alt', '')
+
+    // The brand is still exposed as text for search engines and screen readers.
+    expect(screen.getAllByText(/Engineering & Diagnostics/i).length).toBeGreaterThan(0)
+
+    // Footer: the full wordmark banner, with a descriptive alt.
+    const banner = container.querySelector('img[src="/images/brand/logo-banner.webp"]')
+    expect(banner).not.toBeNull()
+    expect(banner?.getAttribute('alt')).toMatch(/Mawuli Engineering & Diagnostic Services/i)
+  })
+
   it('shows professional empty states when the database has no content', async () => {
     renderAt('/')
     expect(await screen.findByText('Add Your First Automotive Project')).toBeInTheDocument()

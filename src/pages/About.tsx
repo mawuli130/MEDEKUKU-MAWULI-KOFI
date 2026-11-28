@@ -80,13 +80,27 @@ export default function About() {
       <Section>
         <div className="container-page grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
           <div className="lg:sticky lg:top-24 lg:self-start">
-            <PortraitImage
-              src={profile.profile_image}
-              alt={`${profile.full_name} — ${profile.headline}`}
-              name={profile.full_name}
-              className="aspect-[4/5] w-full max-w-sm"
-              priority
-            />
+            {/* The supplied portrait is a cut-out of roughly square proportion,
+                so the frame is square and the image is contained — a tall 4:5
+                frame would letterbox it with dead space. */}
+            <div className="relative">
+              <div
+                className="pointer-events-none absolute inset-x-4 top-6 bottom-4 rounded-full opacity-60"
+                style={{
+                  background:
+                    'radial-gradient(60% 55% at 50% 60%, rgb(47 220 242 / 0.16), rgb(42 109 245 / 0.08) 55%, transparent 78%)',
+                  filter: 'blur(24px)',
+                }}
+                aria-hidden="true"
+              />
+              <PortraitImage
+                src={profile.profile_image}
+                alt={`${profile.full_name} — ${profile.headline}`}
+                name={profile.full_name}
+                className="relative aspect-square w-full max-w-sm border-signal-400/20 bg-ink-900/60"
+                priority
+              />
+            </div>
             <dl className="mt-5 space-y-2.5">
               <div className="flex items-center gap-2.5 text-sm text-silver-300">
                 <MapPin className="h-4 w-4 shrink-0 text-signal-500" aria-hidden="true" />
